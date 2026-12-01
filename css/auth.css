@@ -1,0 +1,22 @@
+/* ==========================================================
+   auth.css — tela de login (modo nuvem)
+========================================================== */
+.auth-overlay{
+  position:fixed; inset:0; z-index:100; background:var(--bg);
+  display:flex; align-items:center; justify-content:center; padding:20px;
+}
+.auth-card{
+  width:100%; max-width:360px; background:var(--bg-elevated); border:1px solid var(--border);
+  border-radius:18px; padding:24px 20px; box-shadow:var(--shadow);
+}
+.auth-brand{display:flex; align-items:center; gap:10px; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:24px; margin-bottom:6px;}
+.auth-brand img{width:38px; height:38px; border-radius:50%; background:#fff; object-fit:cover; box-shadow:0 0 0 1px var(--border);}
+.auth-sub{font-size:13px; color:var(--text-dim); margin-bottom:16px; line-height:1.45;}
+.auth-msg{font-size:12.5px; min-height:18px; margin:0 0 10px; color:var(--text-dim);}
+.logout-btn{
+  background:none; border:1px solid var(--border); color:var(--text-dim); border-radius:10px;
+  padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer;
+}
+.logout-btn:hover{color:var(--text); border-color:var(--accent);}
+.logout-btn[hidden]{display:none;}
+.sidebar-footer{gap:8px;}

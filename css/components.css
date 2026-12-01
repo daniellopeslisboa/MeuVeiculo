@@ -1,0 +1,159 @@
+/* ==========================================================
+   components.css
+   Componentes reutilizáveis: cartões, filtros, listas, botões.
+========================================================== */
+.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px;
+}
+
+/* ---------- Filtro de período ---------- */
+.filter-bar{display:flex; gap:6px; overflow-x:auto; padding-bottom:2px;}
+.filter-btn{
+  flex-shrink:0; padding:7px 13px; border-radius:20px; border:1px solid var(--border);
+  background:var(--surface); color:var(--text-dim); font-size:12.5px; font-weight:600; cursor:pointer;
+  white-space:nowrap;
+}
+.filter-btn.active{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
+.filter-detail{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+.filter-detail input{
+  background:var(--surface-2); border:1px solid var(--border); color:var(--text); border-radius:8px;
+  padding:8px 10px; font-size:13px; flex:1; min-width:120px;
+}
+
+.filter-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px;}
+.fuel-select{
+  background:var(--surface-2); border:1px solid var(--border); color:var(--text); border-radius:8px;
+  padding:8px 10px; font-size:13px; font-weight:600; min-width:200px; outline:none;
+}
+.fuel-select:focus{border-color:var(--accent);}
+
+/* ---------- Cartões de estatística ---------- */
+.stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;}
+.stat-grid .card.wide{grid-column:1/-1;}
+.stat-label{font-size:11px; color:var(--text-dim); margin-bottom:6px; display:flex; align-items:center; gap:6px;}
+.stat-label svg{width:13px;height:13px;}
+.stat-value{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:22px;}
+.stat-sub{font-size:11px; color:var(--text-faint); margin-top:2px; font-family:'JetBrains Mono',monospace;}
+
+.chart-wrap{height:190px; margin-top:6px;}
+
+/* ---------- Comparação de combustíveis ---------- */
+.compare-grid{display:flex; gap:10px; margin-top:10px;}
+.compare-col{flex:1; border:1px solid var(--border); border-radius:14px; padding:12px; position:relative; background:var(--surface-2);}
+.compare-col.winner{border-color:var(--green); box-shadow:0 0 0 1px var(--green) inset;}
+.compare-col .badge{
+  position:absolute; top:-9px; right:10px; background:var(--green); color:#04150c; font-size:9.5px; font-weight:700;
+  padding:2px 8px; border-radius:10px; letter-spacing:.05em; font-family:'JetBrains Mono',monospace;
+}
+.compare-name{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:15px; margin-bottom:6px;}
+.compare-row{display:flex; justify-content:space-between; font-size:12px; color:var(--text-dim); margin-top:3px;}
+.compare-row b{color:var(--text); font-family:'JetBrains Mono',monospace; font-weight:600;}
+
+/* ---------- Comparação de preços (inputs + resultado) ---------- */
+.compare-inputs{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
+.compare-inputs .field{flex:1; min-width:160px; margin-bottom:0;}
+.compare-result{
+  margin-top:12px; padding:12px 14px; border-radius:12px; font-size:13.5px; font-weight:700;
+  display:flex; align-items:flex-start; gap:10px; line-height:1.4;
+}
+.compare-result svg{width:18px; height:18px; flex-shrink:0; margin-top:1px;}
+.compare-result.good{background:rgba(63,191,127,.14); color:var(--green); border:1px solid var(--green);}
+.compare-result.good .hint{color:var(--green); opacity:.8; font-weight:500;}
+.compare-result.warn{background:rgba(224,82,79,.12); color:var(--red); border:1px solid var(--red); font-weight:600;}
+
+/* ---------- Melhor / pior consumo ---------- */
+.bw-item{display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border);}
+.bw-item:last-child{border-bottom:none;}
+.bw-fuel{font-size:13px; font-weight:600;}
+.bw-vals{display:flex; gap:14px;}
+.bw-tag{display:flex; flex-direction:column; align-items:flex-end;}
+.bw-tag .lbl{font-size:9.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em;}
+.bw-tag .val{font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;}
+.bw-tag.best .val{color:var(--green);}
+.bw-tag.worst .val{color:var(--red);}
+
+/* ---------- Estado vazio ---------- */
+.empty-state{
+  text-align:center; padding:40px 20px; color:var(--text-dim);
+}
+.empty-state svg{width:44px; height:44px; color:var(--text-faint); margin-bottom:12px;}
+.empty-state .msg{font-size:14px; line-height:1.5;}
+.empty-state button{margin-top:16px;}
+
+/* ---------- Itens de lista (abastecimentos e veículos) ---------- */
+.list-item{
+  background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:10px;
+  display:flex; flex-direction:column; gap:8px;
+}
+.li-top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+.li-title{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:16px;}
+.li-sub{font-size:11.5px; color:var(--text-dim); margin-top:2px;}
+.li-chip{
+  background:var(--surface-2); color:var(--text-dim); font-size:10.5px; font-weight:600; padding:3px 9px;
+  border-radius:12px; white-space:nowrap; font-family:'JetBrains Mono',monospace;
+}
+.li-km-row{
+  display:flex; align-items:center; gap:10px; background:var(--surface-2); border:1px solid var(--border);
+  border-radius:10px; padding:8px 12px;
+}
+.li-km{display:flex; flex-direction:column; gap:1px;}
+.li-km .lbl{font-size:9.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em;}
+.li-km b{font-family:'JetBrains Mono',monospace; font-size:13.5px; font-weight:600;}
+.li-km-arrow{color:var(--text-faint); font-size:13px;}
+
+.li-extra{display:flex; flex-direction:column; gap:3px; padding-top:6px; border-top:1px solid var(--border);}
+.li-extra-row{display:flex; gap:6px; font-size:12px; color:var(--text-dim);}
+.li-extra-row .lbl{color:var(--text-faint); font-weight:600; flex-shrink:0;}
+.li-metrics{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding-top:6px; border-top:1px solid var(--border);}
+.li-metric{text-align:center;}
+.li-metric .m-val{font-family:'JetBrains Mono',monospace; font-weight:600; font-size:12.5px;}
+.li-metric .m-lbl{font-size:9px; color:var(--text-faint); margin-top:1px;}
+.li-actions{display:flex; gap:8px; justify-content:flex-end;}
+.icon-btn{
+  width:30px;height:30px;border-radius:8px;border:1px solid var(--border); background:var(--surface-2);
+  color:var(--text-dim); display:flex; align-items:center; justify-content:center; cursor:pointer;
+  transition:background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.icon-btn svg{width:14px;height:14px;}
+
+/* Editar: amarelo/âmbar; fica mais forte ao passar o mouse ou clicar */
+.icon-btn.edit-btn{
+  color:var(--amber); border-color:var(--amber); background:color-mix(in srgb, var(--amber) 16%, transparent);
+}
+.icon-btn.edit-btn:hover, .icon-btn.edit-btn:focus-visible{
+  background:var(--amber); color:#241a00; border-color:var(--amber);
+}
+.icon-btn.edit-btn:active{
+  background:#c9860a; color:#241a00; border-color:#c9860a;
+}
+
+/* Apagar: vermelho; fica mais forte ao passar o mouse ou clicar */
+.icon-btn.danger{
+  color:var(--red); border-color:var(--red); background:color-mix(in srgb, var(--red) 14%, transparent);
+}
+.icon-btn.danger:hover, .icon-btn.danger:focus-visible{
+  background:var(--red); color:#fff; border-color:var(--red);
+}
+.icon-btn.danger:active{
+  background:#a8322f; color:#fff; border-color:#a8322f;
+}
+
+.veh-icon{width:40px;height:40px;border-radius:10px;background:var(--surface-2); display:flex; align-items:center;justify-content:center; font-size:19px; flex-shrink:0;}
+
+/* ---------- Cabeçalho de lista com ação ---------- */
+.list-toolbar{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:22px 0 10px;}
+.list-toolbar .section-label{margin:0; flex:1; min-width:150px;}
+.add-btn{display:none; align-items:center; gap:6px; white-space:nowrap;}
+.add-btn svg{width:14px;height:14px;}
+
+/* ---------- Botões genéricos ---------- */
+.btn{
+  border-radius:10px; padding:11px 16px; font-weight:700; font-size:13.5px; cursor:pointer;
+  background:var(--surface-2); color:var(--text); border:1px solid var(--border);
+}
+.btn.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent);}
+.btn.block{width:100%;}
+.btn.danger{background:var(--red); border-color:var(--red); color:#fff;}
+.btn.danger:hover, .btn.danger:focus-visible{filter:brightness(1.1);}
+.btn.danger:active{filter:brightness(.92);}
+.btn-row{display:flex; gap:10px; margin-top:6px;}

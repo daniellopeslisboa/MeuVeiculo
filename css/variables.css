@@ -1,0 +1,48 @@
+/* ==========================================================
+   variables.css
+   Design tokens (cores, sombras) para os temas claro e escuro.
+   Paleta com detalhes em azul, tema automotivo.
+========================================================== */
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0f1420;
+  --bg-elevated:#141b29;
+  --surface:#1a2233;
+  --surface-2:#212a3e;
+  --border:#2a3549;
+  --text:#f2f4f8;
+  --text-dim:#8d97ab;
+  --text-faint:#586278;
+  --accent:#2f7bf6;
+  --accent-strong:#1d5fd1;
+  --accent-ink:#ffffff;
+  --accent-2:#22d3ee;
+  --red:#e0524f;
+  --amber:#f2a93b;
+  --green:#3fbf7f;
+  --shadow:0 10px 28px rgba(0,0,0,0.5);
+  --track:#242e42;
+  --overlay:rgba(6,9,16,0.72);
+}
+
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg:#eef1f6;
+  --bg-elevated:#f8f9fc;
+  --surface:#ffffff;
+  --surface-2:#e9edf5;
+  --border:#dbe2ee;
+  --text:#12172a;
+  --text-dim:#5a6478;
+  --text-faint:#8b93a5;
+  --accent:#1e63d6;
+  --accent-strong:#134da8;
+  --accent-ink:#ffffff;
+  --accent-2:#0891b2;
+  --red:#d6403f;
+  --amber:#c98420;
+  --green:#2c9c63;
+  --shadow:0 10px 28px rgba(20,25,45,0.12);
+  --track:#e1e7f2;
+  --overlay:rgba(15,20,35,0.45);
+}

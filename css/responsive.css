@@ -1,0 +1,21 @@
+/* ==========================================================
+   responsive.css
+   Ajustes finos de leitura e densidade em telas grandes.
+   (o layout estrutural de desktop vive em layout.css)
+========================================================== */
+@media (min-width:960px){
+  /* listas em grade de cartões, aproveitando a largura */
+  #vehiclesList, #fillupsList{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:14px; align-items:start;
+  }
+  #vehiclesList .list-item, #fillupsList .list-item{margin-bottom:0;}
+
+  /* largura confortável de leitura para conteúdo que não é o painel */
+  #tab-fillups, #tab-vehicles, #tab-export{max-width:1200px;}
+  #tab-export .card{max-width:480px;}
+  .export-btns{max-width:480px;}
+}
+
+@media (min-width:1200px){
+  .dash-grid{grid-template-columns:380px 1fr;}
+}

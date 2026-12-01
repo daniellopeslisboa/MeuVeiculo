@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Meu Veículo</title>
+<meta name="description" content="Controle o consumo, os gastos e o histórico de abastecimento dos seus carros e motos.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Bibliotecas de terceiros (gráfico e exportação) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<!-- Supabase (banco de dados + login na nuvem) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<!-- Folhas de estilo do projeto, em ordem de dependência -->
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/gauge.css">
+<link rel="stylesheet" href="css/modals.css">
+<link rel="stylesheet" href="css/export.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="app-shell" id="appShell">
+
+  <!-- ============ BARRA LATERAL (visível a partir de telas desktop) ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><img src="assets/logo.jpg" alt="Logo Meu Veículo"></div>
+      <div class="brand-text">
+        <span class="eyebrow">Painel de consumo</span>
+        <span class="title">Meu Veículo</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-tab="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1"/></svg>
+        <span>Painel</span>
+      </button>
+      <button class="nav-btn" data-tab="fillups">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V9l6-5 6 5v13"/><path d="M3 22h12"/><path d="M15 9h3a2 2 0 0 1 2 2v3.5a1.5 1.5 0 0 0 3 0V9a2 2 0 0 0-.6-1.4L18 4.5"/><path d="M6 13h6"/></svg>
+        <span>Abastecimentos</span>
+      </button>
+      <button class="nav-btn" data-tab="vehicles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.5-5A2 2 0 0 1 6.4 6.5h11.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4z"/><circle cx="7.5" cy="15.5" r="1"/><circle cx="16.5" cy="15.5" r="1"/></svg>
+        <span>Veículos</span>
+      </button>
+      <button class="nav-btn" data-tab="export">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+        <span>Exportar</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="eyebrow" id="syncStatus">v1.0 · dados salvos localmente</span>
+      <button class="logout-btn" data-logout hidden>Sair</button>
+    </div>
+  </aside>
+
+  <!-- ============ COLUNA PRINCIPAL ============ -->
+  <div class="main-col">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-mark"><img src="assets/logo.jpg" alt="Logo Meu Veículo"></div>
+          <div class="brand-text">
+            <span class="eyebrow">Painel de consumo</span>
+            <span class="title">Meu Veículo</span>
+          </div>
+        </div>
+        <h1 class="page-title" id="pageTitle">Painel</h1>
+        <button class="logout-btn" data-logout hidden>Sair</button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema"></button>
+      </div>
+      <div class="vehicle-switch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13l1.5-5A2 2 0 0 1 6.4 6.5h11.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4z"/></svg>
+        <select id="vehicleSwitch"></select>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ PAINEL ============ -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <div class="section-label">Filtros do painel</div>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">Todo período</button>
+          <button class="filter-btn" data-filter="month">Mês</button>
+          <button class="filter-btn" data-filter="year">Ano</button>
+          <button class="filter-btn" data-filter="custom">Data específica</button>
+        </div>
+        <div class="filter-detail" id="filterDetail"></div>
+        <div class="filter-row">
+          <select class="fuel-select" id="fuelFilterSelect" aria-label="Filtrar por tipo de combustível"></select>
+        </div>
+
+        <div id="dashboardContent"></div>
+      </section>
+
+      <!-- ============ ABASTECIMENTOS ============ -->
+      <section class="tab-panel" id="tab-fillups">
+        <div class="list-toolbar">
+          <div class="section-label">Histórico de abastecimentos</div>
+          <select class="fuel-select" id="fillupSortSelect" aria-label="Ordenar histórico" style="min-width:220px;">
+            <option value="data">Mais recente primeiro</option>
+            <option value="antigo">Mais antigo primeiro</option>
+            <option value="melhorMedia">Melhor média (km/l)</option>
+            <option value="piorMedia">Pior média (km/l)</option>
+            <option value="maiorValor">Maior valor abastecido</option>
+            <option value="menorValor">Menor valor abastecido</option>
+          </select>
+          <button class="btn" id="downloadTemplateBtn" title="Baixa uma planilha modelo já com as colunas certas">Baixar modelo</button>
+          <button class="btn" id="importExcelBtn">Importar planilha</button>
+          <button class="btn danger" id="deleteAllFillupsBtn" title="Apaga todos os abastecimentos de uma só vez">Excluir todos</button>
+          <input type="file" id="importExcelInput" accept=".xlsx,.xls" style="display:none">
+          <button class="btn primary add-btn" id="addFillupBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            Novo abastecimento
+          </button>
+        </div>
+        <div id="fillupsList"></div>
+      </section>
+
+      <!-- ============ VEÍCULOS ============ -->
+      <section class="tab-panel" id="tab-vehicles">
+        <div class="list-toolbar">
+          <div class="section-label">Veículos cadastrados</div>
+          <button class="btn primary add-btn" id="addVehicleBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            Novo veículo
+          </button>
+        </div>
+        <div id="vehiclesList"></div>
+      </section>
+
+      <!-- ============ EXPORTAR ============ -->
+      <section class="tab-panel" id="tab-export">
+        <div class="section-label">Exportar dados</div>
+        <div class="card">
+          <div class="field">
+            <label>De</label>
+            <input type="text" id="exportStart" class="date-br" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" autocomplete="off">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>Até</label>
+            <input type="text" id="exportEnd" class="date-br" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" autocomplete="off">
+          </div>
+        </div>
+        <div class="export-preview">
+          <span style="font-size:12.5px; color:var(--text-dim)">Abastecimentos no período</span>
+          <b id="exportCount">0</b>
+        </div>
+        <div class="export-btns">
+          <div class="export-option" id="exportExcelBtn">
+            <div class="eo-icon" style="background:rgba(63,191,127,.15); color:var(--green)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg>
+            </div>
+            <div class="eo-text"><b>Exportar em Excel</b><span>Planilha .xlsx com todos os cálculos</span></div>
+          </div>
+          <div class="export-option" id="exportPdfBtn">
+            <div class="eo-icon" style="background:rgba(224,82,79,.15); color:var(--red)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            </div>
+            <div class="eo-text"><b>Exportar em PDF</b><span>Relatório em tabela pronto para impressão</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button class="fab" id="fabAdd" aria-label="Adicionar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+
+    <!-- ============ NAVEGAÇÃO INFERIOR (mobile) ============ -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1"/></svg>
+        <span>Painel</span>
+      </button>
+      <button class="nav-btn" data-tab="fillups">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V9l6-5 6 5v13"/><path d="M3 22h12"/><path d="M15 9h3a2 2 0 0 1 2 2v3.5a1.5 1.5 0 0 0 3 0V9a2 2 0 0 0-.6-1.4L18 4.5"/><path d="M6 13h6"/></svg>
+        <span>Abastecer</span>
+      </button>
+      <button class="nav-btn" data-tab="vehicles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.5-5A2 2 0 0 1 6.4 6.5h11.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4z"/><circle cx="7.5" cy="15.5" r="1"/><circle cx="16.5" cy="15.5" r="1"/></svg>
+        <span>Veículos</span>
+      </button>
+      <button class="nav-btn" data-tab="export">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+        <span>Exportar</span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="authRoot"></div>
+
+<!-- Módulos da aplicação, em ordem de dependência. app.js deve ser o último. -->
+<script src="js/cloud-config.js"></script>
+<script src="js/config.js"></script>
+<script src="js/state.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/gauge.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/ui-helpers.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/vehicles.js"></script>
+<script src="js/fillups.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/export.js"></script>
+<script src="js/import.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/events.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

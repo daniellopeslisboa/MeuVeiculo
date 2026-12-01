@@ -1,0 +1,21 @@
+/* ==========================================================
+   gauge.css
+   Cartão do velocímetro central (canvas desenhado via JS).
+========================================================== */
+.gauge-card{
+  display:flex; flex-direction:column; align-items:center; padding:22px 16px 18px; margin-top:10px;
+  background:radial-gradient(ellipse at 50% 0%, var(--surface-2), var(--surface));
+  border:1px solid var(--border); border-radius:20px; position:relative; overflow:hidden;
+}
+.gauge-card::before{
+  content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
+  background:repeating-linear-gradient(115deg, transparent 0 26px, rgba(255,255,255,0.015) 26px 27px);
+}
+canvas#gaugeCanvas{width:100%; max-width:280px; height:auto;}
+.gauge-readout{margin-top:-8px; text-align:center;}
+.gauge-value{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:44px; line-height:1;}
+.gauge-unit{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--text-dim); letter-spacing:.06em; margin-top:2px;}
+.gauge-status{
+  margin-top:8px; display:inline-block; padding:4px 14px; border-radius:20px; font-size:11px; font-weight:700;
+  letter-spacing:.08em; font-family:'JetBrains Mono',monospace;
+}

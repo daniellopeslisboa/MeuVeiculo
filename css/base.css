@@ -1,0 +1,32 @@
+/* ==========================================================
+   base.css
+   Reset e estilos globais de elementos.
+========================================================== */
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+}
+::selection{background:var(--accent); color:var(--accent-ink);}
+button{font-family:inherit;}
+input,select{font-family:inherit;}
+
+/* Alguns navegadores (principalmente no Windows) ignoram color-scheme para
+   o menu suspenso nativo do <select> e mantêm fundo claro com texto escuro.
+   Definir a cor explicitamente em cada <option> corrige a legibilidade
+   das opções não selecionadas no modo escuro. */
+select option{
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.hint{font-size:11px; color:var(--text-faint); margin-top:4px;}
+.scroll-x{overflow-x:auto;}
